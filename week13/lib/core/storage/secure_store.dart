@@ -13,6 +13,8 @@ class SecureStore {
     try {
       return await _storage.read(key: _tokenKey);
     } on PlatformException {
+      // The keystore key is gone (restored backup, removed lock screen):
+      // the old token is unreadable, so start clean.
       await _storage.deleteAll();
       return null;
     }

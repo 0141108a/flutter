@@ -38,7 +38,8 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
         ChangeNotifierProvider(
           create: (_) {
-            final users = UsersModel(UserRepository(api, UsersCache()));
+            final UserRepository repo = HttpUserRepository(api, UsersCache());
+            final users = UsersModel(repo);
             if (token != null) unawaited(users.load());
             return users;
           },

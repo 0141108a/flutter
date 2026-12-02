@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'user.dart';
-import 'user_detail_screen.dart';
+import 'widgets/user_tile.dart';
 
 class UserList extends StatelessWidget {
   const UserList(this.users, {super.key});
@@ -15,17 +15,8 @@ class UserList extends StatelessWidget {
       itemCount: users.length,
       separatorBuilder: (context, index) => const Divider(height: 1),
       itemBuilder: (context, index) {
-        final u = users[index];
-        return ListTile(
-          title: Text(u.name),
-          subtitle: Text('${u.email}\n${u.address.city}'),
-          isThreeLine: true,
-          onTap: () {
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => UserDetailScreen(u)),
-            );
-          },
-        );
+        final user = users[index];
+        return UserTile(user);
       },
     );
   }

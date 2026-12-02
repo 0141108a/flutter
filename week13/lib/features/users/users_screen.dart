@@ -7,7 +7,12 @@ import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
 import 'user_list.dart';
 import 'users_model.dart';
-import 'views.dart';
+import 'widgets/empty_view.dart';
+import 'widgets/generic_error.dart';
+import 'widgets/loading_view.dart';
+import 'widgets/offline.dart';
+import 'widgets/offline_banner.dart';
+import 'widgets/server_error.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -30,19 +35,11 @@ class UsersScreen extends StatelessWidget {
       body = switch (m.error) {
         null => Column(
           children: [
-            if (m.fromCache)
-              MaterialBanner(
-                leading: const Icon(Icons.cloud_off),
-                content: const Text('Saved data · no connection'),
-                actions: [
-                  TextButton(onPressed: m.load, child: const Text('Retry')),
-                ],
-              ),
+            if (m.fromCache) OfflineBanner(onRetry: m.load),
             Expanded(
-              child: RefreshIndicator(
-                onRefresh: m.load,
-                child: UserList(shown),
-              ),
+              child: shown.isEmpty
+                  ? const EmptyView()
+                  : RefreshIndicator(onRefresh: m.load, child: UserList(shown)),
             ),
           ],
         ),
