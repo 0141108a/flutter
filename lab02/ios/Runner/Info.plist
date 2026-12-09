@@ -7,7 +7,11 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Lab02</string>
+	<string>Trip Planner</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Trip Planner uses the camera so you can set a profile photo.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Trip Planner lets you pick a profile photo from your library.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
