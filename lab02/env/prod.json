@@ -1,0 +1,7 @@
+{
+  "ENV": "prod",
+  "COLLECTION_HOST": "YOUR_ID.mockapi.io",
+  "COLLECTION_BASE_PATH": "/api/v1",
+  "CATALOGUE_HOST": "restcountries.com",
+  "AUTH_HOST": "dummyjson.com"
+}
