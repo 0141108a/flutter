@@ -62,7 +62,7 @@ class CatalogueDetailScreen extends StatelessWidget {
           const Divider(height: 32),
           _Fact(label: 'Capital', value: country.capital ?? 'n/a'),
           _Fact(label: 'Region', value: country.region),
-          _Fact(label: 'Population', value: '${country.population}'),
+          _Fact(label: 'Population', value: _grouped(country.population)),
           _Fact(label: 'Code', value: country.code),
           const SizedBox(height: 16),
           FilledButton.icon(
@@ -80,6 +80,18 @@ class CatalogueDetailScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+String _grouped(int value) {
+  final digits = value.abs().toString();
+  final buffer = StringBuffer(value < 0 ? '-' : '');
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && (digits.length - i) % 3 == 0) {
+      buffer.write(',');
+    }
+    buffer.write(digits[i]);
+  }
+  return buffer.toString();
 }
 
 class _Fact extends StatelessWidget {

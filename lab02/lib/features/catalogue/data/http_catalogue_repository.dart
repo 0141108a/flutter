@@ -8,7 +8,12 @@ import 'country.dart';
 class HttpCatalogueRepository implements CatalogueRepository {
   HttpCatalogueRepository(this._client, this._cache);
 
-  static const _fields = 'name,cca3,capital,region,population,flags';
+  // countries.dev is the keyless REST Countries-compatible API used since
+  // restcountries.com v3.1 was deprecated (it now returns an error payload
+  // and v5 needs an API key). Its record shape (plain-string name/capital,
+  // alpha3Code) is mapped onto the v3.1 shape Country.fromJson expects.
+  static const _fields =
+      'name,alpha3Code,nativeName,capital,region,population,flags';
 
   final ApiClient _client;
   final CatalogueCache _cache;
@@ -20,8 +25,8 @@ class HttpCatalogueRepository implements CatalogueRepository {
   }) async {
     final text = query.trim().replaceAll('/', ' ');
     final path = text.isEmpty
-        ? '/v3.1/region/${region.toLowerCase()}'
-        : '/v3.1/name/$text';
+        ? '/region/${region.toLowerCase()}'
+        : '/name/$text';
     try {
       final body = await _client.get(path, query: {'fields': _fields});
       final countries = _parse(body);
@@ -52,12 +57,36 @@ class HttpCatalogueRepository implements CatalogueRepository {
         if (item is! Map<String, dynamic>) {
           throw const FormatException('Country: expected an object');
         }
-        countries.add(Country.fromJson(item));
+        countries.add(_mapCountry(item));
       }
     } on FormatException catch (e) {
       throw BadResponseException(e.message);
     }
     countries.sort((a, b) => a.name.common.compareTo(b.name.common));
     return countries;
+  }
+
+  Country _mapCountry(Map<String, dynamic> item) {
+    final code = item['alpha3Code'];
+    if (code is! String) {
+      throw const FormatException('Country.alpha3Code: expected String');
+    }
+    final name = item['name'];
+    if (name is! String) {
+      throw const FormatException('Country.name: expected String');
+    }
+    final nativeName = item['nativeName'];
+    final capital = item['capital'];
+    return Country.fromJson({
+      'cca3': code,
+      'name': {
+        'common': name,
+        'official': nativeName is String ? nativeName : name,
+      },
+      'capital': [if (capital is String && capital.isNotEmpty) capital],
+      'region': item['region'],
+      'population': item['population'],
+      'flags': item['flags'],
+    });
   }
 }

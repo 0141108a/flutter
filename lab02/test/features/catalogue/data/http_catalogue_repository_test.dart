@@ -12,10 +12,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+// countries.dev record shape: plain-string name/capital, alpha3Code.
 const _japan = {
-  'cca3': 'JPN',
-  'name': {'common': 'Japan', 'official': 'Japan'},
-  'capital': ['Tokyo'],
+  'alpha3Code': 'JPN',
+  'name': 'Japan',
+  'nativeName': 'Japan',
+  'capital': 'Tokyo',
   'region': 'Asia',
   'population': 125000000,
   'flags': {'png': 'https://flagcdn.com/jp.png'},
@@ -44,9 +46,11 @@ void main() {
 
     final result = await repo.load(region: 'Asia');
 
-    expect(seen.path, '/v3.1/region/asia');
+    expect(seen.path, '/region/asia');
     expect(seen.queryParameters['fields'], isNotEmpty);
     expect(result.countries.single.name.common, 'Japan');
+    expect(result.countries.single.name.official, 'Japan');
+    expect(result.countries.single.capital, 'Tokyo');
     expect(result.fromCache, isFalse);
   });
 
@@ -59,7 +63,7 @@ void main() {
 
     await repo.load(query: 'jap', region: 'Asia');
 
-    expect(seen.path, '/v3.1/name/jap');
+    expect(seen.path, '/name/jap');
   });
 
   test('404 means no match: an empty list, not an error', () async {
@@ -114,5 +118,27 @@ void main() {
     await repo.load(region: 'Asia');
 
     expect((await cache.read())?.countries.single.code, 'JPN');
+  });
+
+  test('a wrong field type names the resource and the field', () async {
+    final repo = repoWith(
+      (_) async => http.Response(
+        jsonEncode([
+          {..._japan, 'alpha3Code': 42},
+        ]),
+        200,
+      ),
+    );
+
+    await expectLater(
+      repo.load(region: 'Asia'),
+      throwsA(
+        isA<BadResponseException>().having(
+          (e) => e.message,
+          'message',
+          contains('alpha3Code'),
+        ),
+      ),
+    );
   });
 }

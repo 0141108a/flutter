@@ -15,6 +15,7 @@ class CatalogueNotifier extends ChangeNotifier {
   DateTime? _savedAt;
   ApiException? _error;
   String _query = '';
+  String _region = 'Europe';
   int _requestId = 0;
   bool _disposed = false;
 
@@ -24,8 +25,10 @@ class CatalogueNotifier extends ChangeNotifier {
   DateTime? get savedAt => _savedAt;
   ApiException? get error => _error;
   String get query => _query;
+  String get region => _region;
 
   Future<void> load({String? query, required String region}) async {
+    _region = region;
     if (query != null) {
       _query = query.trim();
       _items = const [];

@@ -25,13 +25,22 @@ void main() {
         child: const MaterialApp(home: CatalogueListScreen()),
       ),
     );
-    await tester.pumpAndSettle();
+    // Bounded pumps instead of pumpAndSettle: the loading spinner and the
+    // text-field cursor keep frames scheduled, so pumpAndSettle spins for
+    // seconds. The fake repository completes in a microtask.
+    Future<void> settle() async {
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await settle();
 
     expect(find.textContaining('503'), findsOneWidget);
 
     repo.failWith = null;
     await tester.tap(find.text('Retry'));
-    await tester.pumpAndSettle();
+    await settle();
 
     expect(find.text('Kazakhstan'), findsOneWidget);
   });

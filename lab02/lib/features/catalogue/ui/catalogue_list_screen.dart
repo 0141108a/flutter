@@ -79,8 +79,10 @@ class _CatalogueBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final notifier = context.watch<CatalogueNotifier>();
+    // Retry/refresh repeats the last request (same region), not whatever
+    // the settings default happens to be now.
     Future<void> reload() => context.read<CatalogueNotifier>().load(
-      region: context.read<SettingsNotifier>().defaultRegion,
+      region: context.read<CatalogueNotifier>().region,
     );
 
     final error = notifier.error;
