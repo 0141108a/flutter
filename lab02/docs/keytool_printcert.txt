@@ -1,0 +1,29 @@
+Alias name: lab02
+Creation date: 9 дек. 2026?г.
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=Aiganym Bakyt, OU=KBTU, O=Mobile Development, L=Almaty, ST=Almaty, C=KZ
+Issuer: CN=Aiganym Bakyt, OU=KBTU, O=Mobile Development, L=Almaty, ST=Almaty, C=KZ
+Serial number: c11c9da85d5ca4
+Valid from: Wed Dec 09 19:03:07 GMT+05:00 2026 until: Sun Apr 26 19:03:07 GMT+05:00 2054
+Certificate fingerprints:
+	 SHA1: CF:F3:90:2D:AC:6B:8B:BE:93:3D:0A:C2:90:21:C7:42:6E:E4:5D:45
+	 SHA256: 8E:24:A7:A3:9F:DA:90:6B:E0:5A:8A:0F:77:4B:79:A5:17:85:1A:19:7D:5D:9B:B0:16:1E:17:EE:74:B8:F4:81
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 13 C2 63 CC BB FB 72 A3   43 49 26 8E 7E A3 CA B6  ..c...r.CI&.....
+0010: 89 7B 9C 1B                                        ....
+]
+]
+
+
+Warning:
+The JKS keystore uses a proprietary format. It is recommended to migrate to PKCS12 which is an industry standard format using "keytool -importkeystore -srckeystore C:\dev\projects\flutter_course\lab02\android\app\upload-keystore.jks -destkeystore C:\dev\projects\flutter_course\lab02\android\app\upload-keystore.jks -deststoretype pkcs12".

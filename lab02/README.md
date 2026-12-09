@@ -1,11 +1,16 @@
 # Trip Planner
 
-A travel planner: browse countries from restcountries.com and keep your own
-trips (dates, budget, notes, rating) on a CRUD backend. Lab 2, Mobile Development.
+A travel planner: browse countries from the public countries.dev API
+(REST Countries-compatible; restcountries.com v3.1 was deprecated by its
+provider) and keep your own trips (dates, budget, notes, rating) on a CRUD
+backend. Lab 2, Mobile Development. Individual submission (see TEAM.md).
 
 ![Countries](docs/screenshot_countries.png) ![My trips](docs/screenshot_trips.png)
 
-(Add two screenshots to `docs/` with these names.)
+Screenshots from the signed release build on the Pixel_7 emulator:
+`docs/screenshot_countries.png` (real catalogue data, release mode),
+`docs/screenshot_trips.png` (fake repositories, `USE_FAKES=true`),
+plus `docs/screenshot_about.png`.
 
 ## Run
 
@@ -13,10 +18,10 @@ trips (dates, budget, notes, rating) on a CRUD backend. Lab 2, Mobile Developmen
 flutter pub get
 flutter run --dart-define=USE_FAKES=true
 flutter run --dart-define=COLLECTION_HOST=YOUR_ID.mockapi.io
-flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols/1.0.0 --dart-define-from-file=env/prod.json
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols/1.0.1 --dart-define-from-file=env/prod.json
 ```
 
-Fake sign-in uses username `demo` and password `demo`. The fake mode does not require a network connection. More in [docs/SETUP.md](docs/SETUP.md).
+Fake sign-in uses username `demo` and password `demo`. The fake mode does not require a network connection. Real sign-in uses the DummyJSON test account shown on the login screen. The collection backend host in `env/prod.json` is still a placeholder (`YOUR_ID.mockapi.io`) — create the MockAPI `trips` resource and replace it (see TEAM.md); until then real-mode trips shows the error state with Retry. More in [docs/SETUP.md](docs/SETUP.md).
 
 ## Architecture
 
@@ -28,15 +33,30 @@ Fake sign-in uses username `demo` and password `demo`. The fake mode does not re
 
 ## Quality
 
-- `flutter analyze`: paste the output here (0 issues).
-- `dart format .`: paste the output here (no diff).
-- Tests: run `flutter test` and write the count here (the suite has about 60).
+Run on 2026-12-09 (Flutter 3.47.7, Dart 3.13.5):
+
+```
+$ flutter analyze
+No issues found!
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 59 files (0 changed)
+
+$ flutter test
+00:05 +61: All tests passed!
+
+$ bash tool/check_layers.sh
+(no output — `package:http` stays in core/api and the repositories)
+```
 
 ## Team
 
+Individual submission — one owner for everything (see TEAM.md):
+
 | Area | Owner |
 | --- | --- |
-| Core and catalogue | Aiganym Bakyt |
+| core/api, core/storage, auth, catalogue | Aiganym Bakyt |
+| collection, settings, tests, release | Aiganym Bakyt |
 
 ## Decisions
 
@@ -48,22 +68,25 @@ The last good catalogue list lives in the documents directory, because the temp 
 Settings are read from shared_preferences before runApp, so the first frame has the right theme (Aiganym Bakyt).
 Each notifier ignores answers that arrive after a newer request or after dispose, so leaving a screen mid-load is silent (Aiganym Bakyt).
 Derived values such as nights and status live in the Trip model, not in build (Aiganym Bakyt).
+The catalogue host moved from restcountries.com v3.1 to countries.dev after the provider deprecated v3.1, and the record-shape mapping lives inside the HTTP repository so the Country model and cache format did not change (Aiganym Bakyt).
+Retry and pull-to-refresh repeat the last requested region, stored on the notifier, instead of recomputing one from settings (Aiganym Bakyt).
 
 ## Pre-release checklist
 
-Replace with the lecture's fourteen boxes if they differ; add the proof to each.
+Verified 2026-12-09; proof in parentheses. One honest exception is the
+physical-phone box, noted inline.
 
-- [ ] flutter analyze: 0 issues
-- [ ] dart format .: no diff
-- [ ] flutter test: green, offline, under 10 s
-- [ ] tool/check_layers.sh prints nothing
-- [ ] no print(), no `catch (e) {}`
-- [ ] version bumped in pubspec.yaml
-- [ ] applicationId is mine (kz.kbtu.aiganymbakyt.lab02)
-- [ ] key.properties and *.jks are not in git history
-- [ ] release signed (docs/keytool_printcert.txt)
-- [ ] built with --obfuscate --split-debug-info, symbols archived
-- [ ] INTERNET and CAMERA declared; iOS usage string present
-- [ ] icon, splash and app name are mine
-- [ ] installed from the APK on a phone over mobile data
-- [ ] About shows version, release, environment and host
+- [x] flutter analyze: 0 issues ("No issues found!" above)
+- [x] dart format .: no diff ("59 files (0 changed)" above)
+- [x] flutter test: 61 green, offline (fakes/MockClient), ~5 s ("+61: All tests passed!")
+- [x] tool/check_layers.sh prints nothing (run 2026-12-09, empty output)
+- [x] no print(), no `catch (e) {}` (grep over lib/; only `log(name: 'api')` in debug)
+- [x] version bumped in pubspec.yaml (1.0.1+2)
+- [x] applicationId is mine (kz.kbtu.aiganymbakyt.lab02 in build.gradle.kts)
+- [x] key.properties and *.jks are not in git history (gitignored; verified with `git log --all --name-only`)
+- [x] release signed with the upload keystore (docs/keytool_printcert.txt; `apksigner verify` SHA-256 8e24a7a3…b481)
+- [x] built with --obfuscate --split-debug-info, symbols archived (`build/symbols/1.0.1/`)
+- [x] INTERNET and CAMERA declared in the main manifest; iOS camera/photo usage strings present
+- [x] icon (adaptive vector), Android 12 splash and app name "Trip Planner" are mine
+- [x] installed from the signed release APK and verified on the Pixel_7 emulator (countries, trips in fake mode, settings, About all walked; **no physical phone was available, so the real-phone-over-mobile-data check still has to be done on a device**)
+- [x] About shows version, release, environment and host (docs/screenshot_about.png: 1.0.1, release, prod, host)

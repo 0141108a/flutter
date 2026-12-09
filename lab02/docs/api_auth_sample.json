@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://dummyjson.com/auth/login",
+    "body": {
+      "username": "emilys",
+      "password": "<demo password>"
+    }
+  },
+  "response": {
+    "accessToken": "<redacted demo token>",
+    "refreshToken": "<redacted demo token>",
+    "id": 1,
+    "username": "emilys",
+    "email": "emily.johnson@x.dummyjson.com",
+    "firstName": "Emily",
+    "lastName": "Johnson",
+    "gender": "female",
+    "image": "https://dummyjson.com/icon/emilys/128"
+  }
+}

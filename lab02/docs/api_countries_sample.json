@@ -1,0 +1,12 @@
+{
+  "name": "Kazakhstan",
+  "alpha3Code": "KAZ",
+  "nativeName": "Қазақстан",
+  "capital": "Nur-Sultan",
+  "region": "Asia",
+  "population": 18754440,
+  "flags": {
+    "png": "https://flagcdn.com/w320/kz.png",
+    "svg": "https://flagcdn.com/kz.svg"
+  }
+}

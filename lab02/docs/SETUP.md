@@ -26,7 +26,7 @@ The fake catalogue and collection use deterministic in-memory data. This mode do
 
 ## Real services
 
-The public catalogue uses REST Countries API v3.1. Authentication uses DummyJSON `/auth/login`. The collection requires a CRUD resource named `trips` on MockAPI.io or a local Mockoon/json-server instance.
+The public catalogue uses countries.dev, a keyless REST Countries-compatible API (restcountries.com v3.1 was deprecated by its provider; see TEAM.md). Authentication uses DummyJSON `/auth/login`. The collection requires a CRUD resource named `trips` on MockAPI.io or a local Mockoon/json-server instance — **not provisioned yet**: create it, then replace `YOUR_ID.mockapi.io` in `env/prod.json`. Until then, use fake mode (above) for the collection.
 
 Set `COLLECTION_HOST` to the host only, without `https://` or a path. Set `COLLECTION_BASE_PATH` to the collection API prefix. Example:
 
@@ -38,12 +38,12 @@ The production build reads `env/prod.json`. Replace `YOUR_ID.mockapi.io` with th
 
 ## Platform setup
 
-Keep the `android/` and `ios/` folders created by `flutter create`. Add the Android camera permission and the iOS `NSCameraUsageDescription` usage string for the profile-photo flow. Confirm that the main Android manifest contains the INTERNET permission. Keep any local cleartext HTTP exception limited to the Android debug manifest; the release environment must use HTTPS.
+The Android camera permission and the iOS `NSCameraUsageDescription` / `NSPhotoLibraryUsageDescription` usage strings are declared (main manifest + `Info.plist`), and the main manifest contains INTERNET. Keep any local cleartext HTTP exception limited to the Android debug manifest; the release environment must use HTTPS (all hosts above are HTTPS).
 
 ## Android application ID
 
-The project was created with organization `kz.kbtu.aiganymbakyt` and project name `lab02`. The expected application ID is `kz.kbtu.aiganymbakyt.lab02`. Verify it in the generated Android Gradle configuration before release.
+The application ID is `kz.kbtu.aiganymbakyt.lab02` (namespace and applicationId in `android/app/build.gradle.kts`, verified in the 1.0.1 release build).
 
-## Release work still requiring your own credentials
+## Release signing
 
-Generate your own signing keystore, create `key.properties`, add both to `.gitignore`, configure signing, update the app icon and splash screen, and archive obfuscation symbols for each release. Never share the keystore or passwords.
+A signing keystore was generated for this project (`android/app/upload-keystore.jks`, alias `lab02`) with `key.properties` next to it; both are gitignored and **must be backed up privately** — losing them means losing the ability to update the signed app. `docs/keytool_printcert.txt` holds the certificate fingerprints. `build.gradle.kts` signs release builds with this key when `key.properties` exists and falls back to debug keys on a clone without it. Never share the keystore or passwords, and never commit either file. Symbols for 1.0.1 are archived in `build/symbols/1.0.1/` (gitignored build output; copy it somewhere safe).
