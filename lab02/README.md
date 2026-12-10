@@ -17,11 +17,11 @@ plus `docs/screenshot_about.png`.
 ```
 flutter pub get
 flutter run --dart-define=USE_FAKES=true
-flutter run --dart-define=COLLECTION_HOST=YOUR_ID.mockapi.io
-flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols/1.0.1 --dart-define-from-file=env/prod.json
+flutter run --dart-define=COLLECTION_HOST=6b196f7f024dcaf4a4c24556.mockapi.io
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols/1.0.2 --dart-define-from-file=env/prod.json
 ```
 
-Fake sign-in uses username `demo` and password `demo`. The fake mode does not require a network connection. Real sign-in uses the DummyJSON test account shown on the login screen. The collection backend host in `env/prod.json` is still a placeholder (`YOUR_ID.mockapi.io`) — create the MockAPI `trips` resource and replace it (see TEAM.md); until then real-mode trips shows the error state with Retry. More in [docs/SETUP.md](docs/SETUP.md).
+Fake sign-in uses username `demo` and password `demo`. The fake mode does not require a network connection. Real sign-in uses the DummyJSON test account shown on the login screen. The collection backend is the MockAPI.io `trips` resource configured in `env/prod.json` (see TEAM.md); a local json-server fallback for offline debug runs is documented in [docs/SETUP.md](docs/SETUP.md).
 
 ## Architecture
 
@@ -43,7 +43,7 @@ $ dart format --output=none --set-exit-if-changed .
 Formatted 59 files (0 changed)
 
 $ flutter test
-00:05 +61: All tests passed!
+00:05 +62: All tests passed!
 
 $ bash tool/check_layers.sh
 (no output — `package:http` stays in core/api and the repositories)
@@ -78,14 +78,14 @@ physical-phone box, noted inline.
 
 - [x] flutter analyze: 0 issues ("No issues found!" above)
 - [x] dart format .: no diff ("59 files (0 changed)" above)
-- [x] flutter test: 61 green, offline (fakes/MockClient), ~5 s ("+61: All tests passed!")
+- [x] flutter test: 62 green, offline (fakes/MockClient) ("+62: All tests passed!")
 - [x] tool/check_layers.sh prints nothing (run 2026-12-09, empty output)
 - [x] no print(), no `catch (e) {}` (grep over lib/; only `log(name: 'api')` in debug)
-- [x] version bumped in pubspec.yaml (1.0.1+2)
+- [x] version bumped in pubspec.yaml (1.0.2+3)
 - [x] applicationId is mine (kz.kbtu.aiganymbakyt.lab02 in build.gradle.kts)
 - [x] key.properties and *.jks are not in git history (gitignored; verified with `git log --all --name-only`)
 - [x] release signed with the upload keystore (docs/keytool_printcert.txt; `apksigner verify` SHA-256 8e24a7a3…b481)
-- [x] built with --obfuscate --split-debug-info, symbols archived (`build/symbols/1.0.1/`)
+- [x] built with --obfuscate --split-debug-info, symbols archived (`build/symbols/1.0.2/`)
 - [x] INTERNET and CAMERA declared in the main manifest; iOS camera/photo usage strings present
 - [x] icon (adaptive vector), Android 12 splash and app name "Trip Planner" are mine
 - [x] installed from the signed release APK and verified on the Pixel_7 emulator (countries, trips in fake mode, settings, About all walked; **no physical phone was available, so the real-phone-over-mobile-data check still has to be done on a device**)

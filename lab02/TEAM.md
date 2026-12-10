@@ -53,13 +53,13 @@ $ git shortlog -sn
 - **Authentication**: DummyJSON (`https://dummyjson.com`), `POST /auth/login`
   (test account `emilys` / `emilyspass`, shown on the login screen in real
   mode). Redacted sample response: `docs/api_auth_sample.json`.
-- **Collection (CRUD)**: **not provisioned yet** — this is the one remaining
-  manual step. Create a MockAPI.io project with a `trips` resource
+- **Collection (CRUD)**: MockAPI.io project `lab2_flutter`, resource
+  `trips`, base URL `https://6b196f7f024dcaf4a4c24556.mockapi.io/api/v1`
   (fields: countryCode, countryName, startDate, endDate, budget, notes,
-  rating), then set its host in `env/prod.json` (`COLLECTION_HOST`,
-  currently the placeholder `YOUR_ID.mockapi.io`) and here. Until then the
-  app runs fully in `--dart-define=USE_FAKES=true` mode (the defence mode),
-  and in real mode the trips tab shows the honest offline/error state.
+  rating). Host is set in `env/prod.json`. Verified live 2026-12-10:
+  POST→201, PUT→200, GET→200, DELETE→200. A local json-server fallback
+  (`tool/mock-db.json`, see docs/SETUP.md) works in debug on the emulator
+  at `http://10.0.2.2:3000` for offline development.
 
 ## Decisions
 

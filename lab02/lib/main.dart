@@ -39,6 +39,8 @@ Future<void> main() async {
     final collectionClient = ApiClient.live(
       host: Env.collectionHost,
       store: store,
+      scheme: Env.collectionScheme,
+      port: Env.collectionPort > 0 ? Env.collectionPort : null,
     );
     final catalogueClient = ApiClient.live(
       host: Env.catalogueHost,

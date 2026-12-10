@@ -16,7 +16,24 @@ class ApiClient {
     required SecureStore store,
     bool authenticated = true,
     Duration timeout = const Duration(seconds: 10),
-  }) => ApiClient._(client, host, store, authenticated, timeout);
+    // https everywhere, except a local mock server in debug (brief section
+    // 2: emulator reaches the laptop at 10.0.2.2 over http, debug only).
+    String scheme = 'https',
+    int? port,
+  }) {
+    if (scheme != 'https' && scheme != 'http') {
+      throw ArgumentError.value(scheme, 'scheme', 'expected http or https');
+    }
+    return ApiClient._(
+      client,
+      host,
+      store,
+      authenticated,
+      timeout,
+      scheme,
+      port,
+    );
+  }
 
   ApiClient._(
     this._client,
@@ -24,22 +41,30 @@ class ApiClient {
     this._store,
     this.authenticated,
     this._timeout,
+    this._scheme,
+    this._port,
   );
 
   factory ApiClient.live({
     required String host,
     required SecureStore store,
     bool authenticated = true,
+    String scheme = 'https',
+    int? port,
   }) => ApiClient(
     http.Client(),
     host: host,
     store: store,
     authenticated: authenticated,
+    scheme: scheme,
+    port: port,
   );
 
   final http.Client _client;
   final String host;
   final SecureStore _store;
+  final String _scheme;
+  final int? _port;
 
   final bool authenticated;
   final Duration _timeout;
@@ -63,7 +88,13 @@ class ApiClient {
     Object? body,
     Set<int>? expect,
   }) async {
-    final uri = Uri.https(host, path, query);
+    final uri = Uri(
+      scheme: _scheme,
+      host: host,
+      port: _port,
+      path: path,
+      queryParameters: query,
+    );
     final token = authenticated ? await _store.readToken() : null;
     final headers = <String, String>{
       'Accept': 'application/json',

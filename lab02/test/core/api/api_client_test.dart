@@ -50,6 +50,30 @@ void main() {
     });
 
     test(
+      'an explicit http scheme builds an http URL (local mock, debug)',
+      () async {
+        late Uri seen;
+        final client = ApiClient(
+          MockClient((request) async {
+            seen = request.url;
+            return json([]);
+          }),
+          host: '10.0.2.2',
+          store: InMemorySecureStore(),
+          scheme: 'http',
+          port: 3000,
+        );
+
+        await client.get('/trips');
+
+        expect(seen.scheme, 'http');
+        expect(seen.host, '10.0.2.2');
+        expect(seen.port, 3000);
+        expect(seen.path, '/trips');
+      },
+    );
+
+    test(
       'POST sends JSON with Content-Type and returns the 201 body',
       () async {
         late http.Request seen;

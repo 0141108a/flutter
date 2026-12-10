@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.2] - 2026-12-10
+
+### Added
+- Collection backend provisioned on MockAPI.io (`trips` resource,
+  `env/prod.json` host set); verified live CRUD (POST 201, PUT/GET/DELETE 200).
+- Local json-server fallback for offline debug development
+  (`tool/mock-db.json`); `ApiClient` gained explicit scheme/port (https
+  everywhere except http to `10.0.2.2` in debug, per the brief's section 2).
+
 ## [1.0.1] - 2026-12-09
 
 ### Fixed

@@ -1,7 +1,7 @@
 name: lab02
 description: A production-ready REST API travel planner for Mobile Development Lab 2.
 publish_to: none
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ">=3.12.0 <4.0.0"

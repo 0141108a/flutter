@@ -26,15 +26,24 @@ The fake catalogue and collection use deterministic in-memory data. This mode do
 
 ## Real services
 
-The public catalogue uses countries.dev, a keyless REST Countries-compatible API (restcountries.com v3.1 was deprecated by its provider; see TEAM.md). Authentication uses DummyJSON `/auth/login`. The collection requires a CRUD resource named `trips` on MockAPI.io or a local Mockoon/json-server instance — **not provisioned yet**: create it, then replace `YOUR_ID.mockapi.io` in `env/prod.json`. Until then, use fake mode (above) for the collection.
+The public catalogue uses countries.dev, a keyless REST Countries-compatible API (restcountries.com v3.1 was deprecated by its provider; see TEAM.md). Authentication uses DummyJSON `/auth/login`. The collection lives on MockAPI.io: project `lab2_flutter`, resource `trips`, base URL `https://6b196f7f024dcaf4a4c24556.mockapi.io/api/v1` (host already set in `env/prod.json`; verified live — POST→201, PUT/GET/DELETE→200).
 
 Set `COLLECTION_HOST` to the host only, without `https://` or a path. Set `COLLECTION_BASE_PATH` to the collection API prefix. Example:
 
 ```powershell
-flutter run --dart-define=COLLECTION_HOST=YOUR_ID.mockapi.io --dart-define=COLLECTION_BASE_PATH=/api/v1
+flutter run --dart-define=COLLECTION_HOST=6b196f7f024dcaf4a4c24556.mockapi.io --dart-define=COLLECTION_BASE_PATH=/api/v1
 ```
 
-The production build reads `env/prod.json`. Replace `YOUR_ID.mockapi.io` with the host created for your team before building a release.
+The production build reads `env/prod.json`, which already contains the MockAPI host.
+
+### Local fallback (offline development)
+
+```powershell
+npx -y json-server@0.17.4 tool/mock-db.json --port 3000 --host 127.0.0.1
+flutter run --dart-define=COLLECTION_HOST=10.0.2.2 --dart-define=COLLECTION_SCHEME=http --dart-define=COLLECTION_PORT=3000 --dart-define=COLLECTION_BASE_PATH=
+```
+
+From the Android emulator the laptop is `10.0.2.2` (not `localhost`); the debug manifest allows cleartext to that host only (`network_security_config.xml`). Release builds always use HTTPS.
 
 ## Platform setup
 
